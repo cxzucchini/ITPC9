@@ -1,0 +1,19 @@
+<nav class="app-navbar">
+    <div class="navbar-container">
+        <a href="<%= user.role === 'Student' ? '/dashboard' : '/admin' %>" class="nav-brand">
+                    <div class="nav-monogram">B</div>
+                    <div>
+                <div class="nav-title">BSIT Portal</div>
+                <div class="nav-dept">Appointment & Inquiry System</div>
+            </div>
+        </a>
+        <div class="nav-user-area">
+            <div class="user-badge">
+                <span class="user-avatar"><%= user.username.charAt(0).toUpperCase() %></span>
+                <span><%= user.username %></span>
+                <span class="role-tag"><%= user.role %></span>
+            </div>
+            <a href="/logout" class="btn-logout">Sign out</a>
+        </div>
+    </div>
+</nav>

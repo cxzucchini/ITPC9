@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | BSIT Appointment &amp; Inquiry Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-sidebar">
+            <div class="brand-header">
+                    <div class="brand-monogram">B</div>
+                    <div>
+                    <div class="brand-title">BSIT DEPARTMENT</div>
+                    <div class="brand-subtitle">APPOINTMENT &amp; INQUIRY PORTAL</div>
+                </div>
+            </div>
+
+            <div class="auth-hero-content">
+                <div class="auth-hero-badge">
+                    <span>&#128218; Student Enrollment</span>
+                </div>
+                <h1 class="auth-hero-title">
+                    Create your <span>BSIT Portal</span> account
+                </h1>
+                <p class="auth-hero-desc">
+                    One account for all your departmental transactions — no more queues, no more waiting. Book, request, and track everything online.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <span class="feature-icon">&#10003;</span>
+                        Track grade verification appointments in real time
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">&#10003;</span>
+                        Submit signature &amp; Wi-Fi voucher requests instantly
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">&#10003;</span>
+                        Get status updates without visiting the office
+                    </li>
+                </ul>
+            </div>
+
+            <div class="auth-footer-text">
+                &copy; 2026 BSIT Department &mdash; Information Technology
+            </div>
+        </div>
+
+        <div class="auth-main">
+            <div class="auth-form-card">
+                <div class="auth-header-mobile">
+                    <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--brand-navy);">BSIT Department Portal</h3>
+                    <p style="font-size: 0.8rem; color: var(--brand-orange); font-weight: 700;">APPOINTMENT &amp; INQUIRY MANAGEMENT SYSTEM</p>
+                </div>
+
+                <div class="auth-form-header">
+                    <h2>Student registration</h2>
+                    <p>Create your account with your school student number</p>
+                </div>
+
+                <% if (error) { %>
+                    <div style="background: #FEE2E2; border: 1px solid #FECACA; color: #991B1B; padding: 0.75rem 1rem; border-radius: var(--radius-md); font-size: 0.875rem; font-weight: 600; margin-bottom: 1.5rem;">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <form action="/register" method="POST">
+                    <div class="form-group">
+                        <label class="form-label">Student Number</label>
+                        <input type="text" name="student_number" class="form-control-wit" placeholder="e.g. 2024-00001" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" name="first_name" class="form-control-wit" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" name="last_name" class="form-control-wit" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">School Email</label>
+                        <input type="email" name="email" class="form-control-wit" placeholder="you@student.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control-wit" placeholder="Minimum 6 characters" minlength="6" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;">
+                        <div class="form-group">
+                            <label class="form-label">Year Level</label>
+                            <select name="year_level" class="form-control-wit" required>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Section</label>
+                            <input type="text" name="section" class="form-control-wit" placeholder="e.g. BSIT-3A" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Contact Number</label>
+                        <input type="text" name="contact_number" class="form-control-wit" placeholder="09XX XXX XXXX">
+                    </div>
+
+                    <button type="submit" class="btn-wit-primary btn-wit-orange" style="margin-top: 0.5rem;">
+                        Create Account &#8594;
+                    </button>
+                </form>
+
+                <div class="auth-switch">
+                    Already have an account? <a href="/login">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

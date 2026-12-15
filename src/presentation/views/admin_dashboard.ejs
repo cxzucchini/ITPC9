@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | BSIT Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <div class="page-container">
+        <!-- Header -->
+        <div class="page-header">
+            <div class="page-title-group">
+                <h1>Admin Dashboard &#128073;</h1>
+                <p>Manage all student appointments and departmental requests.</p>
+            </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-info">
+                    <p>Total Appointments</p>
+                    <h3><%= appointments.length %></h3>
+                </div>
+                <div class="metric-icon-box icon-blue">&#128197;</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-info">
+                    <p>Pending Appointments</p>
+                    <h3><%= appointments.filter(a => a.status === 'Pending').length %></h3>
+                </div>
+                <div class="metric-icon-box icon-orange">&#9203;</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-info">
+                    <p>Total Requests</p>
+                    <h3><%= requests.length %></h3>
+                </div>
+                <div class="metric-icon-box icon-teal">&#128203;</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-info">
+                    <p>Pending Requests</p>
+                    <h3><%= requests.filter(r => r.status === 'Pending' || r.status === 'Under Review').length %></h3>
+                </div>
+                <div class="metric-icon-box icon-purple">&#128276;</div>
+            </div>
+        </div>
+
+        <!-- Appointments Table -->
+        <div class="card-wit">
+            <div class="card-wit-header">
+                <h3>&#128197; Appointment Bookings</h3>
+            </div>
+            <div class="card-wit-body" style="padding:0; overflow-x:auto;">
+                <table class="table-wit">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (appointments.length === 0) { %>
+                            <tr>
+                                <td colspan="6">
+                                    <div class="empty-state">
+                                        <p>&#128196; No appointments booked yet.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% } else { %>
+                            <% appointments.forEach(a => { %>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight:600;"><%= a.first_name %> <%= a.last_name %></div>
+                                    </td>
+                                    <td><%= a.appointment_type %></td>
+                                    <td><%= fmtDate(a.appointment_date) %></td>
+                                    <td><%= fmtTime(a.appointment_time) %></td>
+                                    <td>
+                                        <span class="badge-status <%= statusBadge(a.status) %>"><%= a.status %></span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <form action="/admin/appointments/<%= a.appointment_id %>/status" method="POST" style="display:inline;">
+                                                <button name="status" value="Approved" class="btn-xs btn-xs-approve">Approve</button>
+                                            </form>
+                                            <form action="/admin/appointments/<%= a.appointment_id %>/status" method="POST" style="display:inline;">
+                                                <button name="status" value="Completed" class="btn-xs btn-xs-complete">Complete</button>
+                                            </form>
+                                            <form action="/admin/appointments/<%= a.appointment_id %>/status" method="POST" style="display:inline;">
+                                                <button name="status" value="Cancelled" class="btn-xs btn-xs-cancel">Cancel</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Requests Table -->
+        <div class="card-wit">
+            <div class="card-wit-header">
+                <h3>&#128203; Service Requests &amp; Inquiries</h3>
+            </div>
+            <div class="card-wit-body" style="padding:0; overflow-x:auto;">
+                <table class="table-wit">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (requests.length === 0) { %>
+                            <tr>
+                                <td colspan="6">
+                                    <div class="empty-state">
+                                        <p>&#128203; No requests submitted yet.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% } else { %>
+                            <% requests.forEach(r => { %>
+                                <tr>
+                                    <td style="font-weight:600;"><%= r.first_name %> <%= r.last_name %></td>
+                                    <td><%= r.request_type %></td>
+                                    <td><%= fmtDate(r.submission_date) %></td>
+                                    <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><%= r.description || '-' %></td>
+                                    <td>
+                                        <span class="badge-status <%= statusBadge(r.status) %>"><%= r.status %></span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <form action="/admin/requests/<%= r.request_id %>/status" method="POST" style="display:inline;">
+                                                <button name="status" value="Under Review" class="btn-xs btn-xs-review">Review</button>
+                                            </form>
+                                            <form action="/admin/requests/<%= r.request_id %>/status" method="POST" style="display:inline;">
+                                                <button name="status" value="Approved" class="btn-xs btn-xs-approve">Approve</button>
+                                            </form>
+                                            <form action="/admin/requests/<%= r.request_id %>/status" method="POST" style="display:inline;">
+                                                <button name="status" value="Completed" class="btn-xs btn-xs-complete">Complete</button>
+                                            </form>
+                                            <form action="/admin/requests/<%= r.request_id %>/status" method="POST" style="display:inline;">
+                                                <button name="status" value="Rejected" class="btn-xs btn-xs-reject">Reject</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

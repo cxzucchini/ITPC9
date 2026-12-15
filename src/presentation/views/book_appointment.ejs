@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | BSIT Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <div class="page-container" style="max-width: 780px;">
+        <div class="page-header">
+            <div class="page-title-group">
+                <h1>&#128197; Book an Appointment</h1>
+                <p>Schedule a slot with the BSIT Department Head.</p>
+            </div>
+        </div>
+
+        <div class="card-wit">
+            <div class="card-wit-header">
+                <h3>Appointment Details</h3>
+            </div>
+            <div class="card-wit-body">
+                <form action="/book-appointment" method="POST">
+                    <!-- Step 1: Type selection cards -->
+                    <div class="form-group">
+                        <label class="form-label">Select Appointment Type</label>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:0.9rem; margin-top:0.5rem;">
+                            <label class="type-option">
+                                <input type="radio" name="appointment_type" value="Grade Verification" onchange="toggleType('grade')" required>
+                                <div class="type-card">
+                                    <div class="type-icon icon-blue">&#128202;</div>
+                                    <div class="type-name">Grade Verification</div>
+                                    <div class="type-desc">Verify or dispute academic grades</div>
+                                </div>
+                            </label>
+                            <label class="type-option">
+                                <input type="radio" name="appointment_type" value="Consultation" onchange="toggleType('consultation')" required>
+                                <div class="type-card">
+                                    <div class="type-icon icon-orange">&#128172;</div>
+                                    <div class="type-name">Consultation</div>
+                                    <div class="type-desc">Dept head consultation on academic matters</div>
+                                </div>
+                            </label>
+                            <label class="type-option">
+                                <input type="radio" name="appointment_type" value="Signature" onchange="toggleType('signature')" required>
+                                <div class="type-card">
+                                    <div class="type-icon icon-teal">&#9999;</div>
+                                    <div class="type-name">Document Signature</div>
+                                    <div class="type-desc">Face-to-face signing of official documents</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem;">
+                        <div class="form-group">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" name="appointment_date" class="form-control-wit" min="2026-12-16" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preferred Time</label>
+                            <select name="appointment_time" class="form-control-wit" required>
+                                <option value="">Select a time slot...</option>
+                                <option value="08:00:00">8:00 AM</option>
+                                <option value="09:00:00">9:00 AM</option>
+                                <option value="10:00:00">10:00 AM</option>
+                                <option value="11:00:00">11:00 AM</option>
+                                <option value="13:00:00">1:00 PM</option>
+                                <option value="14:00:00">2:00 PM</option>
+                                <option value="15:00:00">3:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Grade verification details (hidden by default) -->
+                    <div id="grade_details" style="display:none; margin-top:1rem;">
+                        <div style="background:#F8FAFC; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:1.5rem;">
+                            <h4 style="font-size:1rem; font-weight:800; color:var(--brand-navy); margin-bottom:1rem;">&#128202; Grade Verification Details</h4>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                                <div class="form-group">
+                                    <label class="form-label">Subject Code</label>
+                                    <input type="text" name="subject_code" class="form-control-wit" placeholder="e.g. ITPC9">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Subject Name</label>
+                                    <input type="text" name="subject_name" class="form-control-wit" placeholder="e.g. Systems Integration">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Professor Name</label>
+                                    <input type="text" name="professor_name" class="form-control-wit" placeholder="e.g. Prof. Reyes">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Semester</label>
+                                    <select name="semester" class="form-control-wit">
+                                        <option>1st Semester</option>
+                                        <option>2nd Semester</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label class="form-label">Academic Year</label>
+                                    <select name="academic_year" class="form-control-wit">
+                                        <option>2025-2026</option>
+                                        <option>2026-2027</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Reason for Verification</label>
+                                <textarea name="reason_for_verification" class="form-control-wit" placeholder="Briefly explain what grade issue you want to verify..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consultation details -->
+                    <div id="consultation_details" style="display:none; margin-top:1rem;">
+                        <div style="background:#F8FAFC; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:1.5rem;">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label">Topic / Notes (optional)</label>
+                                <textarea name="remarks" class="form-control-wit" placeholder="What would you like to discuss with the Department Head?"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Signature details -->
+                    <div id="signature_details" style="display:none; margin-top:1rem;">
+                        <div style="background:#F8FAFC; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:1.5rem;">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label">Document Name / Notes</label>
+                                <input type="text" name="remarks" class="form-control-wit" placeholder="e.g. Good Moral Certificate, Scholarship Form">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:0.9rem; margin-top:2rem;">
+                        <button type="submit" class="btn-wit-primary">Confirm Booking &#8594;</button>
+                        <a href="/dashboard" class="btn-wit-primary btn-wit-outline" style="display:inline-flex;">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .type-option { cursor: pointer; position: relative; }
+        .type-option input { position: absolute; opacity: 0; pointer-events: none; }
+        .type-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            transition: all 0.2s ease;
+        }
+        .type-option:hover .type-card { border-color: var(--brand-blue); }
+        .type-option input:checked + .type-card {
+            border-color: var(--brand-blue);
+            background: var(--brand-blue-light);
+            box-shadow: 0 0 0 4px rgba(86, 112, 255, 0.15);
+        }
+        .type-icon {
+            width: 44px; height: 44px; border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; margin-bottom: 0.75rem;
+        }
+        .type-name { font-weight: 800; font-size: 0.95rem; color: var(--brand-navy); }
+        .type-desc { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem; line-height: 1.4; }
+    </style>
+
+    <script>
+        function toggleType(type) {
+            document.getElementById('grade_details').style.display = type === 'grade' ? 'block' : 'none';
+            document.getElementById('consultation_details').style.display = type === 'consultation' ? 'block' : 'none';
+            document.getElementById('signature_details').style.display = type === 'signature' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

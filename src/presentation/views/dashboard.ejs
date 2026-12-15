@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | BSIT Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <div class="page-container">
+        <!-- Header -->
+        <div class="page-header">
+            <div class="page-title-group">
+                <h1>Hi, <%= user.username %>! 👋</h1>
+                <p>Welcome to your BSIT Department Portal dashboard.</p>
+            </div>
+            <div class="header-actions">
+                <a href="/book-appointment" class="btn-wit-primary" style="width:auto; padding: 0.7rem 1.4rem; display:inline-flex;">
+                    <span>&#128197;</span> Book Appointment
+                </a>
+                <a href="/submit-request" class="btn-wit-primary btn-wit-outline" style="width:auto; padding: 0.7rem 1.4rem; display:inline-flex;">
+                    <span>&#128203;</span> Submit Request
+                </a>
+            </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-info">
+                    <p>Total Appointments</p>
+                    <h3><%= appointments.length %></h3>
+                </div>
+                <div class="metric-icon-box icon-blue">&#128197;</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-info">
+                    <p>Pending</p>
+                    <h3><%= appointments.filter(a => a.status === 'Pending').length %></h3>
+                </div>
+                <div class="metric-icon-box icon-orange">&#9203;</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-info">
+                    <p>Active Requests</p>
+                    <h3><%= requests.filter(r => r.status === 'Pending' || r.status === 'Under Review').length %></h3>
+                </div>
+                <div class="metric-icon-box icon-teal">&#128228;</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-info">
+                    <p>Completed</p>
+                    <h3><%= appointments.filter(a => a.status === 'Completed' || a.status === 'Approved').length %></h3>
+                </div>
+                <div class="metric-icon-box icon-purple">&#9989;</div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
+            <!-- Appointments Table -->
+            <div class="card-wit">
+                <div class="card-wit-header">
+                    <h3>&#128197; My Appointments</h3>
+                    <a href="/book-appointment" style="color: var(--brand-blue); font-weight:700; font-size:0.875rem; text-decoration:none;">+ New Booking</a>
+                </div>
+                <div class="card-wit-body" style="padding:0; overflow-x:auto;">
+                    <table class="table-wit">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Department Head</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (appointments.length === 0) { %>
+                                <tr>
+                                    <td colspan="5">
+                                        <div class="empty-state">
+                                            <p>&#128196; No appointments yet. Book your first one!</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% } else { %>
+                                <% appointments.forEach(a => { %>
+                                    <tr>
+                                        <td>
+                                            <div style="font-weight:600;"><%= a.appointment_type %></div>
+                                            <% if (a.head_name) { %><div style="font-size:0.8rem; color:var(--text-muted);"><%= a.head_name %></div><% } %>
+                                        </td>
+                                        <td><%= fmtDate(a.appointment_date) %></td>
+                                        <td><%= fmtTime(a.appointment_time) %></td>
+                                        <td><%= a.department_name || 'IT Department' %></td>
+                                        <td>
+                                            <span class="badge-status <%= statusBadge(a.status) %>"><%= a.status %></span>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Requests Table -->
+            <div class="card-wit">
+                <div class="card-wit-header">
+                    <h3>&#128203; My Requests &amp; Inquiries</h3>
+                    <a href="/submit-request" style="color: var(--brand-blue); font-weight:700; font-size:0.875rem; text-decoration:none;">+ New Request</a>
+                </div>
+                <div class="card-wit-body" style="padding:0; overflow-x:auto;">
+                    <table class="table-wit">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Submitted</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (requests.length === 0) { %>
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="empty-state">
+                                            <p>&#128203; No requests submitted yet.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% } else { %>
+                                <% requests.forEach(r => { %>
+                                    <tr>
+                                        <td style="font-weight:600;"><%= r.request_type %></td>
+                                        <td><%= fmtDate(r.submission_date) %></td>
+                                        <td style="max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><%= r.description || '-' %></td>
+                                        <td>
+                                            <span class="badge-status <%= statusBadge(r.status) %>"><%= r.status %></span>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

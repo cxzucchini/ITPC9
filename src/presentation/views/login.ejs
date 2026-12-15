@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | BSIT Appointment &amp; Inquiry Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <!-- Sidebar Branding -->
+        <div class="auth-sidebar">
+            <div class="brand-header">
+                    <div class="brand-monogram">B</div>
+                    <div>
+                    <div class="brand-title">BSIT DEPARTMENT</div>
+                    <div class="brand-subtitle">APPOINTMENT &amp; INQUIRY PORTAL</div>
+                </div>
+            </div>
+
+            <div class="auth-hero-content">
+                <div class="auth-hero-badge">
+                    <span>&#9889; BSIT Academic Services Portal</span>
+                </div>
+                <h1 class="auth-hero-title">
+                    Digital Student &amp; Dept <span>Appointments</span>
+                </h1>
+                <p class="auth-hero-desc">
+                    Book grade verification slots, request department head consultations, submit document signature approvals, and manage Wi-Fi vouchers seamlessly.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <span class="feature-icon">&#10003;</span>
+                        Instant appointment scheduling for grade verification
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">&#10003;</span>
+                        Direct Department Head consultation &amp; signature requests
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">&#10003;</span>
+                        Campus Wi-Fi voucher issuance &amp; online inquiry tracking
+                    </li>
+                </ul>
+            </div>
+
+            <div class="auth-footer-text">
+                &copy; 2026 BSIT Department &mdash; Information Technology
+            </div>
+        </div>
+
+        <!-- Main Form Area -->
+        <div class="auth-main">
+            <div class="auth-form-card">
+                <!-- Mobile Brand Header -->
+                <div class="auth-header-mobile">
+                    <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--brand-navy);">BSIT Department Portal</h3>
+                    <p style="font-size: 0.8rem; color: var(--brand-orange); font-weight: 700;">APPOINTMENT &amp; INQUIRY MANAGEMENT SYSTEM</p>
+                </div>
+
+                <div class="auth-form-header">
+                    <h2>Sign in</h2>
+                    <p>Enter your credentials to access your portal</p>
+                </div>
+
+                <% if (error) { %>
+                    <div style="background: #FEE2E2; border: 1px solid #FECACA; color: #991B1B; padding: 0.75rem 1rem; border-radius: var(--radius-md); font-size: 0.875rem; font-weight: 600; margin-bottom: 1.5rem;">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <form action="/login" method="POST">
+                    <input type="hidden" name="role" id="selected_role" value="Student">
+
+                    <div class="role-toggle-group">
+                        <button type="button" class="role-toggle-btn active" onclick="selectRole('Student', this)">Student</button>
+                        <button type="button" class="role-toggle-btn" onclick="selectRole('Staff', this)">Faculty / Staff / Admin</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" id="user_label">Student Number</label>
+                        <input type="text" name="username" class="form-control-wit" placeholder="e.g. 2024-00001 or admin" required autocomplete="username">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control-wit" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required autocomplete="current-password">
+                    </div>
+
+                    <button type="submit" class="btn-wit-primary" style="margin-top: 1rem;">
+                        Sign In to Portal &#8594;
+                    </button>
+                </form>
+
+                <div class="auth-switch">
+                    Don't have a student account? <a href="/register">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectRole(role, btn) {
+            document.getElementById('selected_role').value = role;
+            const buttons = document.querySelectorAll('.role-toggle-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('user_label').innerText = role === 'Student' ? 'Student Number' : 'Username / Staff ID';
+        }
+    </script>
+</body>
+</html>
