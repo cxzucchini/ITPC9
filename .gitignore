@@ -1,0 +1,10 @@
+# Environment / secrets — NEVER commit
+.env
+
+# Dependencies
+node_modules/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
